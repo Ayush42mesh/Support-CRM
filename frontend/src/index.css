@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased scroll-smooth;
+  }
+
+  body {
+    @apply bg-surface text-content-primary min-h-screen font-sans
+      dark:bg-dark-bg dark:text-dark-text transition-colors duration-300;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  ::selection {
+    @apply bg-primary-100 text-primary-800 dark:bg-primary-900/50 dark:text-primary-200;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-semibold px-5 py-2.5 rounded-xl
+      text-white transition-all duration-200
+      bg-gradient-to-r from-primary-600 via-primary to-primary-500
+      shadow-glow dark:shadow-dark-glow
+      hover:shadow-glow-lg hover:-translate-y-0.5
+      active:translate-y-0 active:scale-[0.98]
+      disabled:opacity-50 disabled:pointer-events-none disabled:transform-none
+      bg-[length:200%_auto] hover:animate-gradient-x;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 font-medium px-4 py-2.5 rounded-xl
+      transition-all duration-200 active:scale-[0.98]
+      bg-white text-content-primary border border-border shadow-card
+      hover:border-primary-200 hover:shadow-card-hover
+      dark:bg-dark-elevated dark:text-dark-text dark:border-dark-border
+      dark:hover:border-primary-500/40 dark:hover:shadow-dark-glow;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 font-medium px-3 py-2 rounded-lg
+      transition-colors text-content-secondary
+      hover:bg-surface hover:text-primary
+      dark:text-dark-muted dark:hover:bg-dark-elevated dark:hover:text-primary-300;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl text-sm transition-all duration-200
+      bg-white border border-border text-content-primary
+      placeholder:text-content-secondary/60
+      focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary
+      hover:border-slate-300
+      dark:bg-dark-elevated dark:border-dark-border dark:text-dark-text
+      dark:placeholder:text-dark-muted/60
+      dark:focus:ring-primary-500/30 dark:focus:border-primary-500
+      dark:hover:border-slate-600;
+  }
+
+  .input-field-error {
+    @apply border-status-open focus:ring-red-500/20 focus:border-status-open;
+  }
+
+  .card {
+    @apply rounded-2xl transition-all duration-300
+      bg-white border border-border shadow-card
+      dark:bg-dark-card/90 dark:border-dark-border dark:shadow-dark-card dark:backdrop-blur-xl;
+  }
+
+  .card-premium {
+    @apply card relative overflow-hidden;
+  }
+
+  .card-premium::before {
+    content: '';
+    @apply absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent;
+  }
+
+  .card-interactive {
+    @apply card-premium hover:shadow-card-hover hover:border-primary-200/80
+      dark:hover:shadow-dark-glow dark:hover:border-primary-500/30;
+  }
+
+  .label-field {
+    @apply block text-xs font-semibold uppercase tracking-wider mb-2
+      text-content-secondary dark:text-dark-muted;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 animate-fade-in relative;
+  }
+
+  .skeleton {
+    @apply rounded-lg animate-shimmer bg-gradient-to-r
+      from-slate-100 via-slate-50 to-slate-100 bg-[length:200%_100%]
+      dark:from-slate-800 dark:via-slate-700 dark:to-slate-800;
+  }
+
+  .nav-item-active {
+    @apply font-semibold text-primary bg-primary-50 shadow-sm
+      dark:text-primary-300 dark:bg-primary-500/15 dark:shadow-dark-glow;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200
+      text-content-secondary hover:bg-surface hover:text-content-primary
+      dark:text-dark-muted dark:hover:bg-dark-elevated dark:hover:text-dark-text;
+  }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full shrink-0;
+  }
+
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-xl border border-white/50 shadow-card
+      dark:bg-dark-card/60 dark:border-white/5 dark:shadow-dark-card;
+  }
+
+  .hero-gradient {
+    @apply relative overflow-hidden rounded-2xl border border-border
+      bg-gradient-to-br from-primary-600 via-primary to-violet-600
+      dark:from-primary-800 dark:via-primary-700 dark:to-violet-900
+      dark:border-primary-500/20 shadow-glow-lg dark:shadow-dark-glow;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-600 via-primary-500 to-violet-500 bg-clip-text text-transparent
+      dark:from-primary-400 dark:via-primary-300 dark:to-violet-400;
+  }
+
+  .border-gradient {
+    @apply border border-transparent bg-clip-padding;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+}
