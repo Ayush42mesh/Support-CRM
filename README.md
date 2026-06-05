@@ -71,20 +71,5 @@ support-crm/
 └── package.json      # dev scripts (concurrently)
 ```
 
-## Demo video checklist
-
-1. Submit a ticket on `/submit`
-2. Log in and show ticket list, search, filter
-3. Open a ticket, change status, add a note
-4. Brief code walkthrough (routes, models, main pages)
-5. Mention deployment URLs
-
-## Troubleshooting
-
-- **White / blank screen:** Ensure `frontend/src/main.jsx` imports `./index.css` and you use `npm run dev` (not opening `index.html` directly).
-- **Login fails:** Run `npm run seed` and confirm MongoDB is reachable in `backend/.env`.
-- **API errors:** Backend must run on port `5000` (Vite proxies `/api` to it).
-
----
 
 Built for the Datastraw Technologies internship assignment.
